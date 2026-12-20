@@ -1966,3 +1966,13 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Hide the injected Netlify badge (client-side workaround). */
+#nl-badge,
+.nl-badge,
+#nl-card,
+[data-netlify-deploy-id] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
