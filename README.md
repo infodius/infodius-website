@@ -1,78 +1,50 @@
-# Infodius corporate website
+# Infodius website
 
-The official Infodius website for business technology services and academic project guidance. The project uses Next.js App Router, TypeScript, Tailwind CSS 4 and the v0 CMS package.
+A responsive static website for Infodius, built with plain HTML, CSS and JavaScript. It has no framework router, TypeScript, package manager or build step. Pages are standalone `.html` files, and all navigation uses direct file links.
 
-## Requirements
+## Open and deploy
 
-- Node.js 24 (see `.nvmrc`)
-- pnpm 12.3.4 (declared in `package.json`)
+Open `index.html` in a browser or publish the project root with a static web host. There is no compile step. For GitHub and Netlify setup, see [README_GITHUB_NETLIFY.md](./README_GITHUB_NETLIFY.md).
 
-## Run locally
+## Pages
 
-```bash
-corepack enable
-pnpm install --frozen-lockfile
-pnpm dev
-```
+- `index.html` — Home, services overview, solutions, delivery process and academic support summary
+- `services.html` — Services directory
+- `service-details/` — Individual service pages
+- `solutions.html` — Business technology solutions
+- `industries.html` — Industries served
+- `about.html` — About Infodius
+- `contact.html` — Corporate enquiries
+- `academic-project-assistance.html` — Student guidance, project areas, packages and FAQs
 
-Open `http://localhost:3000` for the website.
-
-### Type-check and build
-
-```bash
-pnpm exec tsc --noEmit
-pnpm build
-```
-
-Run the type-check separately: the Next.js build configuration currently skips TypeScript build errors.
-
-## Content management
-
-Service information is stored as Markdown in `.v0-cms/services/`. The `v0-cms.config.ts` file defines and validates the collection. Published entries appear on the Services page and their individual detail pages.
-
-Start the content editor locally in a second terminal:
-
-```bash
-pnpm exec v0-cms start --no-open --port 3030
-```
-
-Open `http://localhost:3030` to edit service entries. Keep the Markdown files and their frontmatter in Git; the website reads the published content from these files.
-
-## Main routes
-
-- `/` — Home
-- `/services` — Services directory
-- `/services/[slug]` — Service detail pages
-- `/solutions` — Business and technology solutions
-- `/industries` — Industries
-- `/about` — About Infodius
-- `/contact` — Corporate enquiries
-- `/academic-project-assistance` — Student project guidance and packages
-
-## Enquiry routing
-
-- Corporate enquiries go to `/contact`. The form prepares a message in WhatsApp for the visitor to review and send.
-- Academic enquiry buttons share `ACADEMIC_ENQUIRY_FORM_URL` in `lib/routing.ts`.
-- Package browsing links to the `#packages` section and does not open the enquiry form.
-- Social profile URLs are maintained in `SOCIAL_LINKS` in `lib/routing.ts`.
-
-Before accepting student enquiries, replace the current Google Forms homepage URL in `ACADEMIC_ENQUIRY_FORM_URL` with the actual project form URL.
-
-## Project structure
+## Assets and source files
 
 ```text
-app/                         Next.js routes, metadata and global styles
-components/                  Shared site, hero, navigation and contact components
-lib/routing.ts               Central enquiry and social link configuration
-lib/cms.ts                   v0 CMS instance
-.v0-cms/services/            Editable service content
-public/                      Official brand assets and transparent hero illustration
-v0-cms.config.ts              CMS collection schema
+assets/                    Official logo, mark, hero art and site JavaScript
+service-details/           Static service detail pages
+styles.css                 Site styles and brand tokens
+index.html                 Homepage
+robots.txt                 Static crawler rules
+sitemap.xml                Static page index
 ```
 
-## Deployment
+The homepage art is a transparent illustration of software interfaces, code and access-control panels, not a photo of Infodius equipment or offices. Geist and Geist Mono load from Google Fonts, with system font fallbacks.
 
-The site can be deployed to Vercel or Netlify. For GitHub setup and Netlify deployment, follow [README_GITHUB_NETLIFY.md](./README_GITHUB_NETLIFY.md).
+## Enquiries
+
+- Corporate enquiries use the form on `contact.html`. The form opens a WhatsApp draft for the visitor to review and send.
+- Academic enquiry links share one URL in `assets/site.js`.
+- Package browsing links to `#packages` on the academic page and does not open the enquiry form.
+- Social profile links live in the footer markup on each page; keep them consistent when updating profiles.
+
+The academic enquiry URL currently points to the Google Forms homepage. Set it to the actual project enquiry form URL before using it to collect submissions.
+
+## Editing
+
+- Update the HTML page that owns the content.
+- Edit shared typography, spacing and colors in `styles.css`.
+- Edit the academic form URL and business WhatsApp number in `assets/site.js`; update social profile links in each page footer.
+- Keep the official brand artwork in `assets/` and preserve its proportions and colors.
 
 ## License
 

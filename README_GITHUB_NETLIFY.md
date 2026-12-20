@@ -1,60 +1,50 @@
-# Move the site to GitHub and deploy with Netlify
+# Publish the static site with GitHub and Netlify
 
-This guide covers publishing a local copy of the Infodius repository to GitHub and connecting that repository to Netlify. The project is a Next.js 16 app at the repository root.
+This project is plain HTML, CSS and JavaScript. It does not require Next.js, TypeScript, Node.js, a package manager or a build command.
 
 ## 1. Create a GitHub repository
 
-Create a new empty repository in GitHub. Do not initialize it with a README, license or `.gitignore`; this project already contains those files. Choose private or public visibility according to your organization’s requirements.
+Create a new empty repository in GitHub. Do not initialize it with a README, license or `.gitignore`; this project already includes them. Choose private or public visibility according to your organization’s requirements.
 
-From a local clone of this repository, inspect the current branch and remotes:
+From a local checkout, inspect the branch and existing remote before adding GitHub:
 
 ```bash
 git status --short --branch
 git remote -v
 ```
 
-Add the GitHub repository as a second remote. Replace the URL with the one shown by GitHub:
+Add the new GitHub repository as a separate remote and push the branch you want to publish:
 
 ```bash
 git remote add github https://github.com/OWNER/REPOSITORY.git
 git push -u github HEAD
 ```
 
-This pushes the checked-out branch. To push another branch, check it out locally and run `git push -u github BRANCH_NAME`. If you want GitHub to use `main` as its default branch, push `main` and set it as the default branch in the GitHub repository settings. Review the target repository before pushing if it already contains commits; do not overwrite existing work.
+Replace the URL with the one shown by GitHub. This pushes the current branch only. To publish another branch, check it out and push it explicitly. If the target repository already contains commits, review and reconcile them first; do not overwrite existing work. Set the intended production branch as the GitHub default branch.
 
-If you use v0 to maintain the project, connect the GitHub repository through the project’s GitHub settings rather than trying to change remotes from the hosted preview.
+If you use v0 to maintain this project, connect the GitHub repository through the project’s GitHub settings.
 
-## 2. Connect the repository to Netlify
+## 2. Connect GitHub to Netlify
 
-1. Sign in to Netlify and choose **Add new project** / **Import an existing project**.
+1. Sign in to Netlify and choose **Add new project** or **Import an existing project**.
 2. Connect your GitHub account and authorize access to the repository.
-3. Select the Infodius repository and the branch to deploy. Choose the production branch intentionally; other branches can be enabled for deploy previews.
-4. Set the base directory to the repository root. This project is not a monorepo.
-5. Allow Netlify to detect Next.js and pnpm from the repository. Netlify’s OpenNext adapter supports Next.js App Router and configures the runtime automatically; do not add or pin a legacy Next.js adapter.
-6. Review the detected build settings before deploying. If Netlify asks for manual values, use `pnpm build` as the build command. Let Netlify manage the Next.js publish output; if a publish directory is required, use `.next` rather than a static export directory.
-7. Start the first deploy. Future pushes to the connected branch trigger new deploys, and other branches can produce deploy previews.
+3. Select the Infodius repository and the production branch. Enable deploy previews for other branches if desired.
+4. Set the base directory to the repository root.
+5. Leave the build command blank and set the publish directory to `.` (the repository root). This project has no build step.
+6. Start the deploy. Subsequent pushes to the connected branch will publish automatically.
 
-Official references:
+The included `_headers` file provides response headers on Netlify. The site uses relative links and assets, so the same files can also be hosted by other static hosts.
 
-- [Next.js on Netlify](https://docs.netlify.com/frameworks/next-js/overview/)
-- [Add a project from a Git repository](https://docs.netlify.com/welcome/add-new-site/)
-- [Build configuration](https://docs.netlify.com/build/configure-builds/overview/)
+## 3. Add the production domain
 
-## 3. Configure runtime details
+After confirming the Netlify deploy works, add `infodius.in` in the Netlify domain settings. Apply the DNS records Netlify provides at the domain’s DNS host. Wait for Netlify to verify the domain and issue its TLS certificate before moving production traffic.
 
-- The repository includes `.nvmrc` with the Node.js major version used by the project. Keep Netlify’s Node.js version aligned with it if you override the detected version.
-- Netlify detects pnpm from `pnpm-lock.yaml` and the `packageManager` field in `package.json`. Keep both files committed and in sync.
-- No deployment secrets are required by the current application. If a future integration requires credentials, add them in Netlify’s site environment-variable settings; do not commit secrets to Git.
-- The academic enquiry destination is centralized as `ACADEMIC_ENQUIRY_FORM_URL` in `lib/routing.ts`. Update it to the actual Google Form URL when available.
-- Social profile URLs are centralized as `SOCIAL_LINKS` in `lib/routing.ts`.
+## 4. Update site settings
 
-## 4. Add the production domain
+Edit `assets/site.js` to set the actual academic Google Form URL and business WhatsApp number. Social profile links are in each HTML footer. Do not put private credentials in client-side files; static website code is public.
 
-After confirming the Netlify deploy works, add `infodius.in` in the Netlify domain settings. Apply the DNS records Netlify provides at the domain’s DNS host, then wait for Netlify to verify the domain and issue its TLS certificate. Do not change the current DNS records until you are ready to move production traffic.
+## Official references
 
-## 5. Troubleshooting
-
-- Run `pnpm install --frozen-lockfile`, `pnpm exec tsc --noEmit` and `pnpm build` locally to isolate dependency, type or build errors.
-- Confirm Netlify is using the repository root as the base directory and the intended production branch.
-- Check the deploy log for the first failing command. Do not add static export settings to this app; it uses the Next.js server runtime for CMS-backed service pages.
-- If the deploy requires a different Node.js version, update `.nvmrc` and align the Netlify runtime setting before redeploying.
+- [Netlify: add a site from a Git repository](https://docs.netlify.com/welcome/add-new-site/)
+- [Netlify build configuration](https://docs.netlify.com/build/configure-builds/overview/)
+- [Netlify static site deployment](https://docs.netlify.com/site-deploys/create-deploys/)
