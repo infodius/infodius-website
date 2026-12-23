@@ -1,7 +1,30 @@
 Copyright (c) 2026 Infodius. All rights reserved.
 
-This repository and its contents, including source code, written content, designs, and brand assets, are proprietary to Infodius unless a file states otherwise.
+PROPRIETARY LICENCE
 
-No permission is granted to use, copy, modify, publish, distribute, sublicense, or create derivative works from this material without prior written authorization from Infodius, except where applicable law expressly permits otherwise.
+The source code, design, text, images, documentation and other contents of this
+repository ("Materials") are the exclusive property of Infodius.
 
-THE MATERIALS ARE PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, TO THE MAXIMUM EXTENT PERMITTED BY LAW. INFODIUS IS NOT LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE MATERIALS OR THEIR USE.
+No licence or right is granted to any person to use, copy, modify, merge,
+publish, distribute, sublicense, sell, host, mirror, scrape for reuse, create
+derivative works from, or otherwise exploit the Materials, in whole or in part,
+without the prior written permission of Infodius.
+
+Making this repository publicly accessible does not place the Materials in the
+public domain and does not grant any such permission, except for the limited
+rights that a hosting platform's terms of service require (for example, viewing
+and forking within GitHub).
+
+The Infodius name, logo and brand mark are the property of Infodius and may not
+be used without prior written permission.
+
+THIRD-PARTY COMPONENTS
+The following remain under their own licences, and nothing above restricts them:
+  - Schibsted Grotesk and Source Sans 3 fonts: SIL Open Font License 1.1 (assets/fonts/)
+  - Lucide icons: ISC License (assets/LICENSE-icons.txt)
+  - Font Awesome Free brand icons: CC BY 4.0 (https://fontawesome.com/license/free)
+Brand icons are trademarks of their respective owners.
+
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+Permission requests: info@infodius.in

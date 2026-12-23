@@ -1,51 +1,44 @@
-# Infodius website
+# Infodius corporate website
 
-A responsive static website for Infodius, built with plain HTML, CSS and JavaScript. It has no framework router, TypeScript, package manager or build step. Pages are standalone `.html` files, and all navigation uses direct file links.
+Static website (HTML, CSS, vanilla JavaScript) for https://infodius.in. No build step or dependencies.
 
-## Open and deploy
+Copyright (c) 2026 Infodius. All rights reserved. See `LICENSE`.
 
-Open `index.html` in a browser or publish the project root with a static web host. There is no compile step. For GitHub and Netlify setup, see [README_GITHUB_NETLIFY.md](./README_GITHUB_NETLIFY.md).
+## Preview locally
 
-## Pages
-
-- `index.html` — Home, services overview, solutions, delivery process and academic support summary
-- `services.html` — Services directory
-- `service-details/` — Individual service pages
-- `solutions.html` — Business technology solutions
-- `industries.html` — Industries served
-- `about.html` — About Infodius
-- `contact.html` — Corporate enquiries
-- `academic-project-assistance.html` — Student guidance, project areas, packages and FAQs
-
-## Assets and source files
-
-```text
-assets/                    Official logo, mark, hero art and site JavaScript
-service-details/           Static service detail pages
-styles.css                 Site styles and brand tokens
-index.html                 Homepage
-robots.txt                 Static crawler rules
-sitemap.xml                Static page index
+```bash
+python3 -m http.server 8000
 ```
 
-The homepage art is a transparent illustration of software interfaces, code and access-control panels, not a photo of Infodius equipment or offices. Geist and Geist Mono load from Google Fonts, with system font fallbacks.
+Open `http://localhost:8000`. Opening the files directly will not load the fonts.
 
-## Enquiries
+## Configuration (`assets/js/config.js`)
 
-- Corporate enquiries use the form on `contact.html`. The form opens a WhatsApp draft for the visitor to review and send.
-- Academic enquiry links share one URL in `assets/site.js`.
-- Package browsing links to `#packages` on the academic page and does not open the enquiry form.
-- Social profile links live in the footer markup on each page; keep them consistent when updating profiles.
+| Setting | Behaviour |
+| --- | --- |
+| `whatsappNumber` | Destination for WhatsApp enquiries |
+| `contactEmail` | Destination for "Send by email instead" |
+| `academicFormUrl` | Empty: academic buttons open WhatsApp |
+| `corporateFormEndpoint` | Empty: the form uses WhatsApp or email. Otherwise an HTTPS endpoint accepting a JSON POST with CORS enabled |
+| `socialProfiles` | Social links; an empty value hides the icon |
 
-The academic enquiry URL currently points to the Google Forms homepage. Set it to the actual project enquiry form URL before using it to collect submissions.
+Contact details also appear in the HTML and structured data. To change them, search all files.
 
-## Editing
+## Deploy with GitHub Pages
 
-- Update the HTML page that owns the content.
-- Edit shared typography, spacing and colors in `styles.css`.
-- Edit the academic form URL and business WhatsApp number in `assets/site.js`; update social profile links in each page footer.
-- Keep the official brand artwork in `assets/` and preserve its proportions and colors.
+1. Create a repository and upload the contents of this folder to the root of the `main` branch.
+2. Settings > Pages > Build and deployment: "Deploy from a branch", `main`, `/ (root)`.
+3. Settings > Pages > Custom domain: `infodius.in` (the `CNAME` file holds the same value).
+4. At your DNS provider, add these records. Leave existing MX and TXT records untouched, or email will stop working.
 
-## License
+| Type | Name | Value |
+| --- | --- | --- |
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | `<your-github-username>.github.io` |
 
-This repository is proprietary. See [LICENSE](./LICENSE) for the usage terms.
+5. After DNS resolves (up to 24 hours), enable "Enforce HTTPS".
+
+The repository's files, including this one, are publicly served. GitHub Pages does not support custom HTTP headers, so the content security policy is set with a meta tag in each page.

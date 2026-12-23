@@ -1,17 +1,30 @@
-# Local secrets and environment settings
-.env*
-!.env.example
-
-# Workspace caches and static hosting metadata
-.next/
-node_modules/
-.netlify/
-.vercel/
+# OS / editor files
 .DS_Store
 Thumbs.db
-.idea/
 .vscode/
+.idea/
+*.swp
+*.swo
 
-# Local certificates and keys
-*.pem
-*.key
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+.cache/
+.tmp/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+secrets/
+private/
+
+# Build / deployment output (if introduced later)
+dist/
+build/
+coverage/
+
+# Dependency directories (this project has no runtime dependencies)
+node_modules/
+vendor/

@@ -1,0 +1,24 @@
+/* Design tokens: central source of truth for the Infodius visual system. */
+@font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-grotesk-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
+@font-face { font-family: "Source Sans 3"; src: url("../fonts/source-sans-3-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+@font-face { font-family: "Source Sans 3"; src: url("../fonts/source-sans-3-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
+:root {
+  color-scheme: light;
+  --navy: #04163F;        /* wordmark navy, deepened */
+  --navy-deep: #020D29;
+  --blue: #0A47E6;        /* from the logo's lower swoosh */
+  --blue-dark: #0736B0;
+  --cyan: #2BD9F0;        /* from the logo's highlight */
+  --ink: #0C1530;
+  --text: #46506A;
+  --line: #D9DFEB;
+  --surface: #F3F5FA;
+  --white: #FFFFFF;
+  --font-display: "Schibsted Grotesk", "Segoe UI", Arial, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --radius: 4px;
+  --container: 1200px;
+  --header-height: 80px;
+  --transition: 160ms ease;
+}
