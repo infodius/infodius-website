@@ -13,7 +13,7 @@
 .btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
 .btn--secondary { background: transparent; border-color: var(--navy); color: var(--navy); }
-.btn--secondary:hover { background: var(--navy); border-color: var(--navy); }
+.btn--secondary:hover { background: var(--navy); border-color: var(--navy); color: var(--white); }
 .btn--light { background: var(--white); border-color: var(--white); color: var(--navy); }
 .btn--light:hover { background: var(--cyan); border-color: var(--cyan); }
 .btn--ghost { background: transparent; border-color: rgba(255,255,255,.5); }
