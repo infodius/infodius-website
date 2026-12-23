@@ -7,7 +7,7 @@
 window.INFODIUS_CONFIG = Object.freeze({
   contactEmail: "info@infodius.in",
   whatsappNumber: "918081375988",   // country code + number, digits only
-  academicFormUrl: "",              // official Google Form (https://...)
+  academicFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSces_GMlJR5pBd0cANkG4KOQX6BxPcdcZQd6anaKMotDRawdA/viewform",              // official Google Form (https://...)
   corporateFormEndpoint: "",        // HTTPS endpoint accepting a JSON POST
   socialProfiles: {
     linkedin: "https://www.linkedin.com/company/infodius",
