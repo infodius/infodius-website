@@ -200,3 +200,7 @@ h2 + p, h2 + .statement, h3 + p { margin-top: 1rem; }
 .btn--email { margin-left: .75rem; }
 .btn[hidden] { display: none; }
 @media (max-width: 580px) { .btn[type="submit"], .btn--email { width: 100%; margin-left: 0; } .btn--email { margin-top: .75rem; } }
+
+/* Embedded map on the contact page */
+.contact-block > .contact-location { flex: 1; }
+.map-frame { display: block; width: 100%; aspect-ratio: 4 / 3; max-height: 320px; margin: .75rem 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
