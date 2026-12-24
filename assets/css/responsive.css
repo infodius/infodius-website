@@ -1,60 +1,260 @@
 /* Responsive refinements, reduced motion and print. */
 @media (max-width: 1120px) {
-  .nav-cta { display: none; }
-  .nav-links { gap: 1.25rem; }
-  .index-list--4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .nav-cta {
+        display: none;
+    }
+
+    .nav-links {
+        gap: 1.25rem;
+    }
+
+    .index-list--4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
+
 @media (max-width: 920px) {
-  :root { --header-height: 72px; }
-  .brand img { width: 140px; }
-  .menu-toggle { display: inline-flex; width: 46px; padding: 0; align-items: center; justify-content: center; }
-  .nav-links .nav-mobile { display: grid; gap: .75rem; justify-items: stretch; margin-top: 1.25rem; }
-  .nav-links .nav-mobile a { justify-content: center; border: 0; }
-  .nav-links .nav-mobile .btn { color: var(--white); border: 1px solid var(--blue); }
-  .nav-links .nav-mobile .nav-phone { gap: .5rem; color: var(--blue); font-weight: 600; }
-  .tiles { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .banner-inner { flex-wrap: wrap; }
-  .banner p { flex: 1 1 calc(100% - 3rem); }
-  .banner-link { margin-left: 2.75rem; white-space: normal; }
-  .jump .container { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
-  .nav-links { display: none; position: absolute; top: var(--header-height); left: 0; right: 0; height: auto; max-height: calc(100dvh - var(--header-height)); overflow-y: auto; flex-direction: column; gap: 0; padding: .5rem 1.5rem 1.5rem; background: var(--white); border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px rgba(4,22,63,.14); }
-  .nav-links.is-open { display: flex; }
-  .nav-links a { padding: .85rem 0; border: 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
-  .nav-links a[aria-current="page"] { color: var(--blue); }
-  .section-head, .split, .form-layout, .row { grid-template-columns: minmax(0,1fr); }
-  .index-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .steps { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 2.5rem; }
-  .price-grid { grid-template-columns: minmax(0,1fr); }
-  .price-card { border-left: 0; border-top: 1px solid var(--line); }
-  .price-card:first-child { border-top: 0; }
-  .cta .container { flex-direction: column; align-items: flex-start; }
-  .footer-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .swoosh { width: 100%; height: 55%; opacity: .45; }
-}
-@media (max-width: 580px) {
-  body { font-size: 1.0625rem; }
-  .container { width: calc(100% - 2.25rem); }
-  .index-list, .index-list--2, .index-list--4, .steps, .form-grid, .footer-grid, .tag-list { grid-template-columns: minmax(0,1fr); }
-  .field--full { grid-column: auto; }
-  .tiles { grid-template-columns: minmax(0,1fr); }
-  .student-card { padding: 1.5rem; }
-  .actions .btn { width: 100%; }
-}
-/* Keep navigation usable when JavaScript is unavailable. */
-@media (scripting: none) and (max-width: 920px) {
-  .site-header { position: static; height: auto; }
-  .nav-wrap { flex-wrap: wrap; padding-block: 1rem; }
-  .menu-toggle { display: none; }
-  .nav-links { display: flex; position: static; box-shadow: none; flex-direction: row; flex-wrap: wrap; gap: 0 1rem; padding: 0; border: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
-}
-@media print {
-  .site-header, .site-footer, .cta, .swoosh { display: none; }
-  .on-dark, .on-dark h1, .on-dark p { color: #000; background: none; }
+    :root {
+        --header-height: 72px;
+    }
+
+    .brand img {
+        width: 140px;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+        width: 46px;
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .nav-links .nav-mobile {
+        display: grid;
+        gap: .75rem;
+        justify-items: stretch;
+        margin-top: 1.25rem;
+    }
+
+    .nav-links .nav-mobile a {
+        justify-content: center;
+        border: 0;
+    }
+
+    .nav-links .nav-mobile .btn {
+        color: var(--white);
+        border: 1px solid var(--blue);
+    }
+
+    .nav-links .nav-mobile .nav-phone {
+        gap: .5rem;
+        color: var(--blue);
+        font-weight: 600;
+    }
+
+    .tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .banner-inner {
+        flex-wrap: wrap;
+    }
+
+    .banner p {
+        flex: 1 1 calc(100% - 3rem);
+    }
+
+    .banner-link {
+        margin-left: 2.75rem;
+        white-space: normal;
+    }
+
+    .jump .container {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        height: auto;
+        max-height: calc(100dvh - var(--header-height));
+        overflow-y: auto;
+        flex-direction: column;
+        gap: 0;
+        padding: .5rem 1.5rem 1.5rem;
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 24px 40px rgba(4, 22, 63, .14);
+    }
+
+    .nav-links.is-open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: .85rem 0;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 1.1rem;
+    }
+
+    .nav-links a[aria-current="page"] {
+        color: var(--blue);
+        border-bottom-color: var(--blue);
+        text-decoration: none;
+    }
+
+    .section-head,
+    .split,
+    .form-layout,
+    .row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .index-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 2.5rem;
+    }
+
+    .price-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .price-card {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+    }
+
+    .price-card:first-child {
+        border-top: 0;
+    }
+
+    .cta .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .swoosh {
+        width: 100%;
+        height: 55%;
+        opacity: .45;
+    }
 }
 
 @media (max-width: 580px) {
-  .banner p span { display: none; }
+    body {
+        font-size: 1.0625rem;
+    }
+
+    .container {
+        width: calc(100% - 2.25rem);
+    }
+
+    .index-list,
+    .index-list--2,
+    .index-list--4,
+    .steps,
+    .form-grid,
+    .footer-grid,
+    .tag-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .field--full {
+        grid-column: auto;
+    }
+
+    .tiles {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .student-card {
+        padding: 1.5rem;
+    }
+
+    .actions .btn {
+        width: 100%;
+    }
+
+    .banner p span {
+        display: none;
+    }
+
+    .btn[type="submit"],
+    .btn--email {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .btn--email {
+        margin-top: .75rem;
+    }
+}
+
+/* Keep navigation usable when JavaScript is unavailable. */
+@media (scripting: none) and (max-width: 920px) {
+    .site-header {
+        position: static;
+        height: auto;
+    }
+
+    .nav-wrap {
+        flex-wrap: wrap;
+        padding-block: 1rem;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .nav-links {
+        display: flex;
+        position: static;
+        box-shadow: none;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0 1rem;
+        padding: 0;
+        border: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+@media print {
+    .site-header,
+    .site-footer,
+    .cta,
+    .swoosh {
+        display: none;
+    }
+
+    .on-dark,
+    .on-dark h1,
+    .on-dark p {
+        color: #000;
+        background: none;
+    }
 }
