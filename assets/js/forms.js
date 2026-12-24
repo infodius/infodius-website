@@ -18,7 +18,7 @@
   button.textContent = label;
   button.disabled = false;
   if (viaWhatsApp && help) {
-    help.firstChild.textContent = "Your details open as a WhatsApp message for you to review and send. ";
+    help.firstElementChild.textContent = "Your details open as a WhatsApp message for you to review and send. ";
   }
 
   // Pre-select the service when arriving from a "Discuss ..." link.

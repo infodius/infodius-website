@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.1.0 — 2026-12-24
+
+- Added a Careers page with open roles and email applications.
+- Linked Careers from the header and footer.
+- Added job applications to the privacy notice.
+- Formatted the HTML pages and made the contact form script independent of markup whitespace.
+
 ## 3.0.0 — 2026-12-23
 
 - Published business contact details, office address and social profiles.

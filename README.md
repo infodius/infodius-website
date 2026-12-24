@@ -24,6 +24,10 @@ Open `http://localhost:8000`. Opening the files directly will not load the fonts
 
 Contact details also appear in the HTML and structured data. To change them, search all files.
 
+## Careers
+
+Roles are listed in `careers.html`, grouped by department. Each role is one `<details>` block: to close a role, delete its block. When adding one, copy a block and update the title, details and the subject and body of its `mailto:` link.
+
 ## Deploy with GitHub Pages
 
 1. Create a repository and upload the contents of this folder to the root of the `main` branch.
