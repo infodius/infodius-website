@@ -455,6 +455,34 @@
     background: var(--surface);
 }
 
+/* Compact single-message variant with a leading icon */
+.notice--inline {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    margin-bottom: 2.5rem;
+    padding: 1.1rem 1.5rem;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--blue);
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.notice--inline .icon {
+    margin-top: .22em;
+    color: var(--blue);
+    stroke-width: 2;
+}
+
+.notice--inline p {
+    max-width: none;
+    color: var(--ink);
+}
+
+.notice--inline strong {
+    color: var(--navy);
+}
+
 .faq {
     max-width: 860px;
 }
